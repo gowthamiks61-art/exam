@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Predictor</title>
+
+    <style>
+        .pass { color: rgb(0, 11, 128); }
+        .fail { color: red; }
+    </style>
+</head>
+<body>
+
+    <div class="box">
+        <h2>Exam Predictor</h2>
+        <input type="text" id="name" placeholder="enter your name">
+        <button onclick="exam()">Check Result</button>
+        <p id="result"></p>
+    </div>
+
+    <script>
+        function exam(){
+            var name = document.getElementById("name").value;
+            var marks = Math.floor(Math.random() * 101);
+            var resultText = "";
+            var resultClass = "";
+
+            if(marks < 35){
+                resultText = name + " has FAILED the exam. Score: " + marks;
+                resultClass = "fail";
+            } else {
+                resultClass = "pass";
+
+                if(marks >= 75){
+                    resultText = name + " PASSED with distinction. Score: " + marks;
+                } else if(marks >= 60){
+                    resultText = name + " PASSED with first class. Score: " + marks;
+                } else if(marks >= 50){
+                    resultText = name + " PASSED with second class. Score: " + marks;
+                } else {
+                    resultText = name + " PASSED (Just pass). Score: " + marks;
+                }
+            }
+
+            var resultPara = document.getElementById("result");
+            resultPara.innerHTML = resultText;
+            resultPara.className = resultClass;
+        }
+    </script>
+<script src="exam.css"></script>
+</body>
+</html>
